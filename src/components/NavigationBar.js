@@ -12,6 +12,7 @@ export function NavigationBar({
     { id: 'converter', label: 'Converter', icon: 'calculator' },
     { id: 'cheatsheet', label: 'Cheat Sheet', icon: 'table' },
     { id: 'rates', label: 'All Rates', icon: 'globe' },
+    { id: 'words', label: 'In Words', icon: 'words' },
   ];
 
   return (
@@ -57,6 +58,7 @@ export function NavigationBar({
                     fontWeight: isActive ? '700' : '500',
                   },
                 ]}
+                numberOfLines={1}
               >
                 {tab.label}
               </Text>
@@ -72,7 +74,7 @@ const styles = StyleSheet.create({
   navContainer: {
     borderTopWidth: 1,
     paddingTop: 8,
-    paddingHorizontal: 16,
+    paddingHorizontal: 8,
   },
   tabsRow: {
     flexDirection: 'row',
@@ -84,17 +86,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 6,
-    paddingHorizontal: 8,
+    paddingHorizontal: 4,
     borderRadius: 14,
-    marginHorizontal: 4,
+    marginHorizontal: 2,
     gap: 3,
   },
   navBtnActive: {
     transform: [{ scale: 1.02 }],
   },
   navLabel: {
-    fontSize: 11,
-    letterSpacing: 0.2,
+    fontSize: 10.5,
+    letterSpacing: 0.1,
   },
 });
 

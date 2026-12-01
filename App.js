@@ -24,6 +24,7 @@ import { SwapButton } from './src/components/SwapButton';
 import { Keypad } from './src/components/Keypad';
 import { QuickDenominations } from './src/components/QuickDenominations';
 import { RatesBoard } from './src/components/RatesBoard';
+import { AmountInWords } from './src/components/AmountInWords';
 import { NavigationBar } from './src/components/NavigationBar';
 import { CurrencyPickerModal } from './src/components/CurrencyPickerModal';
 
@@ -48,7 +49,8 @@ function MainApp() {
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   // UI State
-  const [pickerTarget, setPickerTarget] = useState(null); // 'from' | 'to' | null
+  const [pickerTarget, setPickerTarget] = useState(null); // 'from' | 'to' | 'words' | null
+  const [wordsCurrency, setWordsCurrency] = useState(CURRENCY_MAP.USD || CURRENCIES[0]);
   const [isKeypadOpen, setIsKeypadOpen] = useState(true);
 
   // Initial Data Load (Preferences + Rates)
@@ -174,6 +176,8 @@ function MainApp() {
       handleSelectFromCurrency(curr);
     } else if (pickerTarget === 'to') {
       handleSelectToCurrency(curr);
+    } else if (pickerTarget === 'words') {
+      setWordsCurrency(curr);
     }
   };
 
@@ -287,7 +291,7 @@ function MainApp() {
               {/* Developer Footer Attribution */}
               <View style={styles.footer}>
                 <Text style={[styles.footerText, { color: theme.textMuted }]}>
-                  Developed by <Text style={[styles.footerAuthor, { color: theme.primary }]}>Areeb Ahmed</Text> • v1.1
+                  Developed by <Text style={[styles.footerAuthor, { color: theme.primary }]}>Areeb Ahmed</Text> • v1.2
                 </Text>
               </View>
             </ScrollView>
@@ -330,6 +334,19 @@ function MainApp() {
             />
           </View>
         )}
+
+        {activeTab === 'words' && (
+          <View style={styles.tabViewWrapper}>
+            <AmountInWords
+              theme={theme}
+              selectedCurrency={wordsCurrency}
+              compareCurrency={wordsCurrency.code === toCurrency.code ? fromCurrency : toCurrency}
+              rates={rates}
+              onOpenPicker={() => handleOpenPickerFor('words')}
+              onSwitchToCurrency={(curr) => setWordsCurrency(curr)}
+            />
+          </View>
+        )}
       </View>
 
       {/* Full-Screen Edge-to-Edge Navigation Bar */}
@@ -350,6 +367,8 @@ function MainApp() {
             ? fromCurrency.code
             : pickerTarget === 'to'
             ? toCurrency.code
+            : pickerTarget === 'words'
+            ? wordsCurrency.code
             : null
         }
         theme={theme}
